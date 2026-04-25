@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ─── CSS Variables ──────────────────────────────────────────────────────────── */
+:root {
+    /* Backgrounds */
+    --color-bg: #0a0a0a;
+    --color-surface: #0d0d0d;
+    --color-surface-2: #111111;
+    --color-border: #1e1e1e;
+    --color-border-2: #2a2a2a;
+
+    /* Semantic colours */
+    --color-running: #00ff9d;
+    --color-ready: #00ff9d;
+    --color-blocked: #ff4d6d;
+    --color-done: #333333;
+    --color-boost: #ffcc00;
+    --color-inversion: #ff4d6d;
+
+    /* Protocol colours */
+    --color-proto-none: #ff4d6d;
+    --color-proto-pip: #ffcc00;
+    --color-proto-pcp: #00ff9d;
+
+    /* Priority colours (lower number = more urgent) */
+    --color-p1: #00ff9d;
+    --color-p2: #66ffbb;
+    --color-p3: #ffcc00;
+    --color-p4: #ff944d;
+    --color-p5: #ff4d6d;
+
+    /* Text */
+    --color-text: #eeeeee;
+    --color-text-muted: #888888;
+    --color-text-dim: #444444;
+    --color-text-ghost: #222222;
+
+    /* Typography */
+    --font-mono: "JetBrains Mono", "Fira Mono", "Cascadia Code", "Consolas", monospace;
+
+    /* Spacing */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+
+    /* Animation */
+    --transition-fast: 0.12s ease;
+    --transition-base: 0.2s ease;
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-size: 1rem;
+}
+
+h4 {
+    font-size: 0.875rem;
+}
+
+p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+}
+
+code,
+pre {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #3a3a3a;
+}
+
+/* ─── Selection ──────────────────────────────────────────────────────────────── */
+::selection {
+    background: #00ff9d33;
+    color: var(--color-text);
+}
+
+/* ─── Focus ring ─────────────────────────────────────────────────────────────── */
+:focus-visible {
+    outline: 2px solid var(--color-running);
+    outline-offset: 2px;
+}
+
+/* ─── Buttons (base) ─────────────────────────────────────────────────────────── */
+button {
+    font-family: var(--font-mono);
+    cursor: pointer;
+    transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* ─── Inputs / selects ───────────────────────────────────────────────────────── */
+input,
+select,
+textarea {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--transition-fast);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--color-border-2);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--color-running);
+    box-shadow: 0 0 0 2px #00ff9d18;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+
+/* Pulsing glow — used on RUNNING state cells and active inversion banners */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.55;
+    }
+}
+
+/* Blinking dot — used inside RUNNING task badges */
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Inversion banner pulse — red flash on active inversion */
+@keyframes inversion-pulse {
+
+    0%,
+    100% {
+        background: #ff4d6d18;
+    }
+
+    50% {
+        background: #ff4d6d08;
+    }
+}
+
+/* Fade-in — used on dropdowns and modals */
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Slide-in-right — used on side panels */
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ─── Utility classes ────────────────────────────────────────────────────────── */
+
+/* State colours */
+.state-running {
+    color: var(--color-running);
+}
+
+.state-blocked {
+    color: var(--color-blocked);
+}
+
+.state-done {
+    color: var(--color-text-dim);
+}
+
+.state-boost {
+    color: var(--color-boost);
+}
+
+/* Protocol colours */
+.proto-none {
+    color: var(--color-proto-none);
+}
+
+.proto-pip {
+    color: var(--color-proto-pip);
+}
+
+.proto-pcp {
+    color: var(--color-proto-pcp);
+}
+
+/* Priority colours */
+.p1 {
+    color: var(--color-p1);
+}
+
+.p2 {
+    color: var(--color-p2);
+}
+
+.p3 {
+    color: var(--color-p3);
+}
+
+.p4 {
+    color: var(--color-p4);
+}
+
+.p5 {
+    color: var(--color-p5);
+}
+
+/* Truncate text */
+.truncate {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Visually hidden (screen-reader only) */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ─── Gantt / timeline specific ──────────────────────────────────────────────── */
+
+/* Inversion column overlay */
+.gantt-inversion-col {
+    animation: inversion-pulse 1.4s ease-in-out infinite;
+}
+
+/* Playback running state pulse on a cell */
+.gantt-cell-running {
+    animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* ─── Scrollable Gantt container ─────────────────────────────────────────────── */
+.gantt-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-2) transparent;
+}
+
+/* ─── Dropdown / popup panels ────────────────────────────────────────────────── */
+.dropdown {
+    animation: fade-in var(--transition-base) both;
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border-2);
+    border-radius: var(--radius-lg);
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────────────── */
+.divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: 1.5rem 0;
+}

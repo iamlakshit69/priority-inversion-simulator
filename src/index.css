@@ -1,0 +1,4 @@
+/* Minimal reset — all real styling is in styles/theme.css */
+body {
+  margin: 0;
+}
